@@ -1,0 +1,26 @@
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export class ProductComponent {
+    constructor(parent) { this.parent = parent; }
+  
+    getHTML(p) {
+      return `
+        <div class="row g-5 s-detail">
+          <div class="col-md-6 col-lg-5 offset-lg-1"><div class="photo"><img src="${esc(p.image)}" alt="${esc(p.title)}"></div></div>
+          <div class="col-md-6 col-lg-5">
+            <p class="s-title text-secondary mb-2">${esc(p.category)}</p>
+            <h1>${esc(p.title)}</h1>
+            <div class="price">${p.price.toLocaleString('ru-RU')} ₽</div>
+            <p>${esc(p.description)}</p>
+            <div class="s-sizes mt-4">${p.sizes.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+            <dl>
+              <div><dt>Бренд</dt><dd>${esc(p.brand)}</dd></div>
+              <div><dt>Состав</dt><dd>${esc(p.material)}</dd></div>
+              <div><dt>Артикул</dt><dd>GA-${String(p.id).padStart(4, '0')}</dd></div>
+            </dl>
+            <div id="detail-actions" class="d-flex gap-3 mt-4"></div>
+          </div>
+        </div>`;
+    }
+  
+    render(p) { this.parent.insertAdjacentHTML('beforeend', this.getHTML(p)); }
+  }
